@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Find Your Stuff
+Comment=Find your documents, photos, music and bookmarks on an old drive, and copy them over
+Exec=find-your-stuff %u
+Icon=find-your-stuff
+Categories=Utility;FileTools;
+Terminal=false
+StartupNotify=true

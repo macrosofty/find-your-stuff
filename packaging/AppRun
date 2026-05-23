@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# AppRun for Find Your Stuff.
+#
+# Launches the bundled python-build-standalone runtime, which carries our
+# package and PySide6 in its own site-packages. PySide6's wheel ships Qt with
+# an $ORIGIN rpath to its bundled Qt/lib, so Qt resolves from inside the
+# AppImage; the xcb platform plugin still leans on the host's libxcb /
+# libxkbcommon, which every desktop Linux has. No FUSE needed at runtime
+# beyond the AppImage mount itself.
+set -euo pipefail
+
+HERE="$(dirname "$(readlink -f "${0}")")"
+export APPDIR="${APPDIR:-$HERE}"
+
+PYBIN="$HERE/opt/python/bin/python3"
+if [ ! -x "$PYBIN" ]; then
+    echo "find-your-stuff: bundled python missing at $PYBIN" >&2
+    exit 1
+fi
+
+# Use only the bundled runtime — don't let a host PYTHONPATH/PYTHONHOME leak in.
+unset PYTHONPATH PYTHONHOME
+export LD_LIBRARY_PATH="$HERE/opt/python/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+exec "$PYBIN" -m find_your_stuff "$@"

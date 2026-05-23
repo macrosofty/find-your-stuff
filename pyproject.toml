@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "find-your-stuff"
+version = "0.1.0.dev0"
+description = "Plug in the drive from your old machine; this finds your documents, photos, music and browser bookmarks and offers to copy them over."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "Macrosofty" }]
+dependencies = [
+    # GUI. Essentials = Qt Widgets without the heavy multimedia/webengine wheels.
+    # KIO, when present on the host, is used opportunistically via the system
+    # binaries (kioclient / kdialog) — never a hard dependency.
+    "PySide6-Essentials>=6.8,<6.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+# The binary the Macrosofty satellite registry pins (binary = "find-your-stuff").
+find-your-stuff = "find_your_stuff.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["find_your_stuff*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
